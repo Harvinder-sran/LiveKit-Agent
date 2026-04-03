@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Architecture Comparison</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .infographic-container {
+            max-width: 1100px;
+            width: 100%;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 40%);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Pipeline Section */
+        .pipeline-section {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .pipeline-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pipeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .pipeline-node {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 25px 20px;
+            border-radius: 12px;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .pipeline-node:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .node-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .node-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .node-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .pipeline-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            min-width: 100px;
+            z-index: 1;
+        }
+
+        .arrow-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            position: relative;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+
+        .arrow-line::after {
+            content: '►';
+            position: absolute;
+            right: 0;
+            top: -7px;
+            color: var(--accent-blue);
+        }
+        
+        .arrow-line.reverse::after {
+            content: '◄';
+            left: 0;
+            right: auto;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* Comparison Section */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .competitor-card, .custom-card {
+            padding: 35px;
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+        }
+
+        .competitor-card {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .custom-card {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .custom-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-green);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .competitor-card .card-title { color: #fca5a5; }
+        .custom-card .card-title { color: #6ee7b7; }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .competitor-card .feature-list li::before {
+            content: '✕';
+            color: var(--accent-red);
+        }
+
+        .custom-card .feature-list li::before {
+            color: var(--accent-green);
+        }
+
+        .cost-highlight {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .cost-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .competitor-card .cost-number { color: #fca5a5; font-size: 1.8rem; }
+        .custom-card .cost-number { color: var(--accent-green); }
+
+        .cost-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="infographic-container">
+        
+        <div class="header">
+            <h1>Voice AI Architecture Solution</h1>
+            <p>A strategic comparison between our proprietary framework and rigid third-party platforms.</p>
+        </div>
+
+        <div class="pipeline-section">
+            <div class="pipeline-title">Custom Infrastructure Pipeline</div>
+            <div class="pipeline">
+                
+                <div class="pipeline-node">
+                    <div class="node-icon">📱</div>
+                    <div class="node-title">Client / End User</div>
+                    <div class="node-desc">Makes analog phone call</div>
+                </div>
+
+                <div class="pipeline-arrow">
+                    <span>Telephony</span>
+                    <div class="arrow-line"></div>
+                </div>
+
+                <div class="pipeline-node">
+                    <div class="node-icon">⚡</div>
+                    <div class="node-title">LiveKit Telephony Core</div>
+                    <div class="node-desc">SIP/RTP Ingestion & VAD Buffer</div>
+                </div>
+
+                <div class="pipeline-arrow">
+                    <span>WebSockets</span>
+                    <div class="arrow-line"></div>
+                </div>
+
+                <div class="pipeline-node">
+                    <div class="node-icon">🧠</div>
+                    <div class="node-title">Google Gemini Core</div>
+                    <div class="node-desc">Real-Time LLM Inference</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="comparison-grid">
+            
+            <div class="competitor-card">
+                <div class="card-header">
+                    <div class="card-title">Vapi (Third-Party)</div>
+                </div>
+                <ul class="feature-list">
+                    <li><strong>Middleman Limitations:</strong> Dependent on an abstracted platform layer.</li>
+                    <li><strong>Rigid Roadmap:</strong> Features and models are constrained to what the third-party formally supports.</li>
+                    <li><strong>Hidden Latency:</strong> Traffic routes through an unnecessary middleman server before hitting the LLM.</li>
+                    <li><strong>Locked-in Telephony:</strong> Difficult to negotiate direct carrier rates or custom SIP trunks.</li>
+                </ul>
+                <div class="cost-highlight">
+                    <span class="cost-number">~$0.10 - $0.15</span>
+                    <span class="cost-label">Avg. platform Cost per minute</span>
+                </div>
+            </div>
+
+            <div class="custom-card">
+                <div class="card-header">
+                    <div class="card-title">Our Custom Solution</div>
+                </div>
+                <ul class="feature-list">
+                    <li><strong>Absolute Technical Control:</strong> Complete code ownership of the integration, buffering, and VAD parameters.</li>
+                    <li><strong>Direct Connections:</strong> Audio pipes perfectly straight from the server to Gemini with zero middlemen.</li>
+                    <li><strong>Infinite Flexibility:</strong> Can swap out LLMs, TTS voices, and routing logic instantaneously via raw code.</li>
+                    <li><strong>Raw Underlying Protocols:</strong> Capable of implementing fully custom web dashboards & apps.</li>
+                </ul>
+                <div class="cost-highlight">
+                    <span class="cost-number">$0.05</span>
+                    <span class="cost-label">Pure usage cost per minute</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
